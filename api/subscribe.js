@@ -15,7 +15,7 @@ function limited(ip) {
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   const { SHEET_WEBHOOK_URL, SHEET_WEBHOOK_SECRET, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID } = process.env;
-  if (!SHEET_WEBHOOK_URL || !SHEET_WEBHOOK_SECRET) return res.status(503).json({ ok: false, demo: true });
+  if (!SHEET_WEBHOOK_URL) return res.status(503).json({ ok: false, demo: true });
 
   const body = typeof req.body === 'string' ? safeJson(req.body) : req.body || {};
   if (body.company) return res.status(200).json({ ok: true }); // honeypot: pretend, store nothing
@@ -27,7 +27,7 @@ export default async function handler(req, res) {
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   if (limited(ip)) return res.status(429).json({ ok: false, error: 'rate' });
 
-  const row = { secret: SHEET_WEBHOOK_SECRET, contact, type: isEmail ? 'email' : 'phone', source: 'unfiltered.lv 2027', ua: String(req.headers['user-agent'] || '').slice(0, 200) };
+  const row = { secret: SHEET_WEBHOOK_SECRET || '', contact, type: isEmail ? 'email' : 'phone', source: 'unfiltered.lv 2027', ua: String(req.headers['user-agent'] || '').slice(0, 200) };
   try {
     const r = await fetch(SHEET_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(row), redirect: 'follow' });
     const j = await r.json().catch(() => ({}));

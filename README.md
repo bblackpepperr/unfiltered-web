@@ -9,7 +9,7 @@ Static site, no build. `/` = UNFILTERED 2027 teaser (approved canvas Main.dc.htm
 - Old anchors `/#about … /#faq`: hash is dropped for now; redirect to `/2026/#…` is ready (commented) in `index.html`.
 
 ## Env (Vercel)
-`SHEET_WEBHOOK_URL`, `SHEET_WEBHOOK_SECRET`, `TELEGRAM_BOT_TOKEN` (optional), `TELEGRAM_CHAT_ID` (optional).
+`SHEET_WEBHOOK_URL`, `SHEET_WEBHOOK_SECRET` (optional), `TELEGRAM_BOT_TOKEN` (optional), `TELEGRAM_CHAT_ID` (optional).
 
 ## Domain
 Canonical `https://unfiltered.lv/`; `www` → apex 301 in Vercel Domains. DNS switch only with the owner's go-ahead.
