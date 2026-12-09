@@ -8,6 +8,9 @@ Static site, no build. `/` = UNFILTERED 2027 teaser (approved canvas Main.dc.htm
 - `api/subscribe.js` — Vercel function → Google Sheet (Apps Script, `apps-script/Code.gs`) + Telegram notice. Success only after the sheet confirms; without env vars it answers demo mode, never a fake success.
 - Old anchors `/#about … /#faq`: hash is dropped for now; redirect to `/2026/#…` is ready (commented) in `index.html`.
 
+## Form storage
+Drive sheet "UNFILTERED 2027 — Keep me posted" (UNFILTERED folder) with bound Apps Script web app (deployment "unfiltered.lv form v1", 09.12.2026). Its URL is only in Vercel env `SHEET_WEBHOOK_URL` (sensitive).
+
 ## Env (Vercel)
 `SHEET_WEBHOOK_URL`, `SHEET_WEBHOOK_SECRET` (optional), `TELEGRAM_BOT_TOKEN` (optional), `TELEGRAM_CHAT_ID` (optional).
 
