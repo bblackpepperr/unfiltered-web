@@ -172,6 +172,8 @@
     }
     if (cfg.GTM_ID) {
       window.dataLayer = window.dataLayer || [];
+      /* uf_site lets GTM skip Cookiebot here: this page has its own Ok banner */
+      dataLayer.push({ uf_site: '2027', uf_consent: 'granted' });
       dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
       var s = document.createElement('script'); s.async = true;
       s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(cfg.GTM_ID);

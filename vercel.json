@@ -22,11 +22,6 @@
   ],
   "redirects": [
     {
-      "source": "/tickets.html",
-      "destination": "/2026/tickets.html",
-      "permanent": true
-    },
-    {
       "source": "/images/:path*",
       "destination": "/2026/images/:path*",
       "permanent": true
