@@ -161,6 +161,15 @@
 
   function loadAnalytics() {
     if (loaded) return; loaded = true;
+    if (cfg.GA4_ID) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', cfg.GA4_ID);
+      var g = document.createElement('script'); g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.GA4_ID);
+      document.head.appendChild(g);
+    }
     if (cfg.GTM_ID) {
       window.dataLayer = window.dataLayer || [];
       dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
@@ -177,14 +186,15 @@
   }
   function track(name) {
     if (!loaded) return;
-    if (window.dataLayer) dataLayer.push({ event: 'subscribe' });
+    if (window.gtag) gtag('event', 'generate_lead', { method: 'keep_me_posted' });
+    if (cfg.GTM_ID && window.dataLayer) dataLayer.push({ event: 'subscribe' });
     if (window.fbq) fbq('track', name);
   }
 
   var c = null;
   try { c = localStorage.getItem(KEY); } catch (e) {}
   if (c === '1') loadAnalytics();
-  else if (c === null && (cfg.GTM_ID || cfg.META_PIXEL_ID)) box.hidden = false;
+  else if (c === null && (cfg.GA4_ID || cfg.GTM_ID || cfg.META_PIXEL_ID)) box.hidden = false;
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     try { localStorage.setItem(KEY, b.dataset.c); } catch (er) {}
