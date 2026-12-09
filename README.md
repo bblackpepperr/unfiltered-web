@@ -17,4 +17,4 @@ Canonical `https://unfiltered.lv/`; `www` → apex 301 in Vercel Domains. DNS sw
 ## Open
 - v1 ships without `/2026/` and the bird (owner, 09.12.2026). To return: copy 2026 site into `/2026/`, uncomment the archive link, bird and anchor redirect in `index.html`, add `/2026/` to sitemap, add 301s `/tickets.html` and `/images/*` → `/2026/…` in `vercel.json`.
 - New GTM container id. Event schema after date/place are confirmed. Video loop (v2).
-- New text to approve: "We only use it to tell you about UNFILTERED", cookie banner text, error messages.
+- Cookie banner: "We use cookies" + Ok (owner, 09.12.2026). GTM/Pixel load only after Ok.
