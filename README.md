@@ -4,7 +4,7 @@ Static site, no build. `/` = UNFILTERED 2027 teaser (approved canvas Main.dc.htm
 
 - `assets/main.js` — logo board (10 tiles, 11 colour pairs, flip ~1.1 s + on hover/tap, neighbours never share a pair, tilt to cursor), form, consent → GTM / Meta Pixel.
 - `assets/shapes.js` — letter paths, extracted unchanged from the canvas (from UNFILTERED_logo__BLUE_cropped.svg).
-- `assets/config.js` — `GA4_ID` (G-YQ6K4KDN7G, gtag.js), `GTM_ID` (empty = off), `META_PIXEL_ID`.
+- `assets/config.js` — `GTM_ID` GTM-5GQR55PQ (one container for the domain; GA4 G-YQ6K4KDN7G lives inside it), `META_PIXEL_ID`, `GA4_ID` (direct gtag, empty = off).
 - `api/subscribe.js` — Vercel function → Google Sheet (Apps Script, `apps-script/Code.gs`) + Telegram notice. Success only after the sheet confirms; without env vars it answers demo mode, never a fake success.
 - Old anchors `/#about … /#faq`: hash is dropped for now; redirect to `/2026/#…` is ready (commented) in `index.html`.
 
