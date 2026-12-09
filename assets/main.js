@@ -110,18 +110,7 @@
         start();
       }, { passive: true });
       page.addEventListener('touchend', function () { touching = false; if (!base) target = [0, 0]; }, { passive: true });
-      if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-        /* iOS sends no events until asked: the system asks once, on the first touch of the page (no prompt of ours) */
-        var asked = false;
-        var ask = function () {
-          if (asked) return; asked = true;
-          document.removeEventListener('touchend', ask, true);
-          document.removeEventListener('click', ask, true);
-          DeviceOrientationEvent.requestPermission().catch(function () {});
-        };
-        document.addEventListener('touchend', ask, true);
-        document.addEventListener('click', ask, true);
-      }
+      /* iPhone: no permission request (owner: no system prompts). Gyro events never arrive there, finger/scroll tilt works. */
     }
   }
 
