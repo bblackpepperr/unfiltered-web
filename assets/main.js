@@ -75,6 +75,54 @@
       });
     });
     page.addEventListener('mouseleave', function () { board.style.transform = ''; });
+
+    /* Phones: the board follows how the phone is tilted (gyroscope).
+       Zero = the way the person holds the phone when it starts; it slowly re-centres. */
+    if ('DeviceOrientationEvent' in window && matchMedia('(pointer: coarse)').matches) {
+      var base = null, target = [0, 0], cur = [0, 0], running = false, lastFlip = 0;
+      var clamp = function (v, m) { return Math.max(-m, Math.min(m, v)); };
+      var onTilt = function (e) {
+        if (e.beta == null || e.gamma == null) return;
+        var a = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+        var b = e.beta, g = e.gamma;
+        if (a === 90) { var t = b; b = -g; g = t; }
+        else if (a === -90 || a === 270) { var t2 = b; b = g; g = -t2; }
+        if (!base) base = [b, g];
+        base[0] += (b - base[0]) * 0.004; base[1] += (g - base[1]) * 0.004;
+        if (!touching) target = [clamp((b - base[0]) * -0.9, 24), clamp((g - base[1]) * 0.9, 28)];
+        var now = Date.now();
+        if (Math.abs(g - base[1]) > 22 && now - lastFlip > 450) { lastFlip = now; flip(Math.floor(Math.random() * 10)); }
+        start();
+      };
+      var step = function () {
+        cur[0] += (target[0] - cur[0]) * 0.12; cur[1] += (target[1] - cur[1]) * 0.12;
+        board.style.transform = 'rotateX(' + cur[0].toFixed(2) + 'deg) rotateY(' + cur[1].toFixed(2) + 'deg)';
+        requestAnimationFrame(step);
+      };
+      window.addEventListener('deviceorientation', onTilt);
+      /* Finger drag or scroll also moves the board, gyro or not */
+      var touching = false;
+      var start = function () { if (!running) { running = true; board.style.transition = 'none'; requestAnimationFrame(step); } };
+      page.addEventListener('touchmove', function (e) {
+        var t = e.touches[0]; if (!t) return;
+        touching = true;
+        target = [clamp((t.clientY / innerHeight - 0.5) * -26, 24), clamp((t.clientX / innerWidth - 0.5) * 30, 28)];
+        start();
+      }, { passive: true });
+      page.addEventListener('touchend', function () { touching = false; if (!base) target = [0, 0]; }, { passive: true });
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+        /* iOS sends no events until asked: the system asks once, on the first touch of the page (no prompt of ours) */
+        var asked = false;
+        var ask = function () {
+          if (asked) return; asked = true;
+          document.removeEventListener('touchend', ask, true);
+          document.removeEventListener('click', ask, true);
+          DeviceOrientationEvent.requestPermission().catch(function () {});
+        };
+        document.addEventListener('touchend', ask, true);
+        document.addEventListener('click', ask, true);
+      }
+    }
   }
 
   /* ---------- Form ---------- */
