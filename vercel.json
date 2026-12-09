@@ -2,10 +2,44 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "headers": [
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-      { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
-    ] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/tickets.html",
+      "destination": "/2026/tickets.html",
+      "permanent": true
+    },
+    {
+      "source": "/images/:path*",
+      "destination": "/2026/images/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/2026/",
+      "destination": "https://sunny-raindrop-5310b1.netlify.app/"
+    },
+    {
+      "source": "/2026/:path*",
+      "destination": "https://sunny-raindrop-5310b1.netlify.app/:path*"
+    }
   ]
 }

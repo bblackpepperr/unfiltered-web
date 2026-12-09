@@ -19,8 +19,7 @@
 (function () {
   var h = location.hash.slice(1);
   if (['top','about','program','location','winemakers','partners','organizers','faq'].indexOf(h) > -1) {
-    /* enable with /2026/: location.replace('/2026/' + (h === 'top' ? '' : '#' + h)); */
-    history.replaceState(null, '', location.pathname);
+    location.replace('/2026/' + (h === 'top' ? '' : '#' + h));
   }
 })();
 </script>
@@ -37,8 +36,7 @@
 
 <header class="top">
   <span>BALTICS NATURAL WINE FESTIVAL</span>
-  <span class="top-r"><!-- Archive link: return when /2026/ is copied -->
-  <!-- <a href="/2026/" class="tap">SEE UNFILTERED 2026</a> --><span>RĪGA 2027</span></span>
+  <span class="top-r"><a href="/2026/" class="tap">SEE UNFILTERED 2026</a><span>RĪGA 2027</span></span>
 </header>
 
 <div class="stage">
@@ -69,8 +67,7 @@
 <footer class="foot">
   <div><span>Want to become a sponsor? Write to us</span><a href="mailto:glouglou@unfiltered.lv" class="b">glouglou@unfiltered.lv</a><a href="tel:+37125400646" class="b">+371 25400646</a></div>
   <div><span>Managed by Black Pepper — everything is connected</span><a href="https://www.lowinebar.lv">LOWINE BAR</a><a href="https://www.lowine.lv">LOWINE SHOP</a><a href="https://www.instagram.com/unfilteredfest">Instagram</a><a href="https://www.tiktok.com/@lowine.shop.n.bar">TikTok</a><a href="https://t.me/unfilteredfest">Telegram</a></div>
-  <!-- Walking bird: return when the image is in the repo
-  <div class="walker" aria-hidden="true"><img src="/2026/images/UNFILTERED_ptichka__BLUE_1x1.png" alt="" width="40" height="40"></div> -->
+  <div class="walker" aria-hidden="true"><img src="/2026/images/UNFILTERED_ptichka__BLUE_1x1.png" alt="" width="40" height="40"></div>
 </footer>
 
 </div>
